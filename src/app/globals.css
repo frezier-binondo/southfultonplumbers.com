@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --color-navy-950: #071524;
+  --color-navy-900: #0b1f33;
+  --color-navy-800: #132f4c;
+  --color-navy-700: #1d446b;
+  --color-copper-600: #b84214;
+  --color-copper-500: #d9531e;
+  --color-copper-400: #ec6b36;
+  --color-copper-50: #fff4ee;
+  --color-cerulean-700: #0369a1;
+  --color-cerulean-600: #0284c7;
+  --color-cerulean-50: #f0f9ff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f7f9fb;
+    color: #0f172a;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Active contextual body links: clearly underlined with a vibrant pop-out accent color */
+.body-link {
+  color: #0369a1;
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-color: #d9531e;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  border-radius: 3px;
+  padding: 0 2px;
+  transition: color 0.18s ease, background-color 0.18s ease, text-decoration-color 0.18s ease;
+}
+
+.body-link:hover,
+.body-link:focus-visible,
+.body-link:active {
+  color: #b84214;
+  background-color: #fff1e8;
+  text-decoration-color: #0369a1;
+  outline: none;
+}
+
+/* Dark-surface variant of body links */
+.body-link-dark {
+  color: #7dd3fc;
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-color: #f97316;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  border-radius: 3px;
+  padding: 0 2px;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.body-link-dark:hover,
+.body-link-dark:focus-visible,
+.body-link-dark:active {
+  color: #fed7aa;
+  background-color: rgba(249, 115, 22, 0.18);
+  outline: none;
+}
+
+/* Subtle pulse ring for emergency Call Now button */
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(217, 83, 30, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(217, 83, 30, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 83, 30, 0);
+  }
+}
+
+.cta-pulse {
+  animation: pulse-ring 2.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
