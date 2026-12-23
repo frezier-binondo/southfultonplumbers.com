@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 import { SERVICES } from "@/data/services";
 import { LOCATIONS } from "@/data/locations";
+import { ALL_LOCATION_SERVICES } from "@/data/location-services";
 import { BLOG_POSTS } from "@/data/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -60,6 +61,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  const locationServiceRoutes: MetadataRoute.Sitemap = ALL_LOCATION_SERVICES.map(
+    (item) => ({
+      url: `${SITE.domain}/locations/${item.locationSlug}/${item.serviceSlug}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    })
+  );
+
   const blogRoutes: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
     url: `${SITE.domain}/blog/${post.slug}`,
     lastModified: new Date(post.publishedDate),
@@ -67,5 +77,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...locationRoutes, ...blogRoutes];
+  return [
+    ...staticRoutes,
+    ...serviceRoutes,
+    ...locationRoutes,
+    ...locationServiceRoutes,
+    ...blogRoutes,
+  ];
 }

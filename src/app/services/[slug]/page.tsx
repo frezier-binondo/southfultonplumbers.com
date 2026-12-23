@@ -16,6 +16,7 @@ import { ContextualLinksSection } from "@/components/ContextualLinksSection";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { FadeUp } from "@/components/MotionPrimitives";
 import { getServiceBySlug, SERVICES } from "@/data/services";
+import { getLocationsForService } from "@/data/location-services";
 import { SITE } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -45,6 +46,8 @@ export default async function ServiceDetailPage({
   const { slug } = await params;
   const service = getServiceBySlug(slug);
   if (!service) notFound();
+
+  const cityServicePages = getLocationsForService(service.slug);
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -235,14 +238,30 @@ export default async function ServiceDetailPage({
                 </p>
               ))}
 
-              <div className="rounded-2xl border border-sky-200 bg-[#F0F9FF] p-5 sm:p-6">
+              <div className="rounded-2xl border border-sky-200 bg-[#F0F9FF] p-5 sm:p-6 space-y-3">
                 <h3 className="font-heading text-lg font-extrabold text-[#0B1F33] flex items-center gap-2">
                   <MapPin className="h-5 w-5 text-[#0369A1]" />
                   <span>South Fulton Local Service Context</span>
                 </h3>
-                <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-slate-700">
+                <p className="text-sm sm:text-[15px] leading-relaxed text-slate-700">
                   {service.localContextParagraph}
                 </p>
+                <div className="pt-2 border-t border-sky-200/70">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#0369A1] mb-2">
+                    Dedicated {service.name} Pages in Nearby Markets:
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {cityServicePages.map((cs) => (
+                      <Link
+                        key={cs.locationSlug}
+                        href={`/locations/${cs.locationSlug}/${cs.serviceSlug}`}
+                        className="rounded-lg border border-sky-200 bg-white px-3 py-1.5 text-xs font-bold text-[#0B1F33] hover:border-[#D9531E] hover:bg-[#FFF4EE] hover:text-[#B84214] transition-colors"
+                      >
+                        {cs.serviceName} in {cs.city} →
+                      </Link>
+                    ))}
+                  </div>
+                </div>
               </div>
             </FadeUp>
 

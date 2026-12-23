@@ -15,7 +15,7 @@ import { ContextualLinksSection } from "@/components/ContextualLinksSection";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { FadeUp } from "@/components/MotionPrimitives";
 import { getLocationBySlug, LOCATIONS } from "@/data/locations";
-import { SERVICES } from "@/data/services";
+import { getServicesForLocation } from "@/data/location-services";
 import { SITE } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -45,6 +45,8 @@ export default async function LocationDetailPage({
   const { slug } = await params;
   const location = getLocationBySlug(slug);
   if (!location) notFound();
+
+  const cityServices = getServicesForLocation(location.slug);
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -242,23 +244,28 @@ export default async function LocationDetailPage({
               </div>
             </FadeUp>
 
-            {/* All 9 Services Available in This Market */}
+            {/* All 9 Unique Local Service Pages for This Market */}
             <FadeUp className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
               <h2 className="font-heading text-2xl font-extrabold text-[#0B1F33]">
-                Plumbing Services Available in {location.fullName}
+                Dedicated Plumbing Service Pages for {location.fullName}
               </h2>
               <p className="mt-2 text-sm sm:text-[15px] text-slate-600">
-                Every core South Fulton service silo is dispatched directly to {location.city} homes and commercial properties:
+                Select any specialty below for {location.city}-specific diagnostics, local property scenarios, FAQs, and caller checklists:
               </p>
-              <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
-                {SERVICES.map((svc) => (
+              <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-sm">
+                {cityServices.map((svc) => (
                   <Link
-                    key={svc.slug}
-                    href={`/services/${svc.slug}`}
-                    className="flex items-center gap-2 rounded-xl border border-slate-200 bg-[#F7F9FB] px-3.5 py-3 font-semibold text-[#0B1F33] hover:border-[#D9531E] hover:bg-[#FFF4EE] hover:text-[#B84214] transition-colors"
+                    key={svc.serviceSlug}
+                    href={`/locations/${location.slug}/${svc.serviceSlug}`}
+                    className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-[#F7F9FB] p-4 hover:border-[#D9531E] hover:bg-[#FFF4EE] transition-all"
                   >
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0369A1]" />
-                    <span>{svc.name}</span>
+                    <div className="flex items-start gap-2 font-heading font-bold text-[#0B1F33] group-hover:text-[#B84214]">
+                      <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-[#0369A1] group-hover:text-[#D9531E]" />
+                      <span>{svc.serviceName} in {location.city}</span>
+                    </div>
+                    <span className="mt-2 text-xs font-semibold text-[#0369A1] underline decoration-[#D9531E] underline-offset-4">
+                      View {location.city} guide →
+                    </span>
                   </Link>
                 ))}
               </div>
